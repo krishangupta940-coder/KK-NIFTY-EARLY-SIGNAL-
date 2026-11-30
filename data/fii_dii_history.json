@@ -1,5 +1,15 @@
 [
   {
+    "date": "30-Nov-2026",
+    "fii_buy_cr": 75861.33,
+    "fii_sell_cr": 69555.96,
+    "fii_net_cr": 6305.37,
+    "dii_buy_cr": 21393.33,
+    "dii_sell_cr": 23698.88,
+    "dii_net_cr": -2305.55,
+    "combined_net_cr": 3999.82
+  },
+  {
     "date": "27-Nov-2026",
     "fii_buy_cr": 14259.45,
     "fii_sell_cr": 12625.12,
