@@ -112,7 +112,7 @@ def nifty_status():
 @app.get('/market/candles')
 def candles(interval: str = 'minute', days: int = 5):
     if interval not in ('minute','3minute','5minute','15minute','60minute','day'):
-        raise HTTPException(400, 'interval must be minute, 3minute or 5minute')
+        raise HTTPException(400, 'interval must be minute, 3minute, 5minute, 15minute, 60minute or day')
     k = kite_client()
     if not k: raise HTTPException(503, 'Zerodha API not configured')
     try:
@@ -230,7 +230,7 @@ def directional_prob(df, horizon):
             'horizon_minutes': horizon,
             'call': call_score,
             'put': put_score,
-            'no_trade': no_trade,
+            'no_trade': bool(no_trade),
             'confidence_score': round(confidence),
             'rsi': round(r, 1),
             'ema9': round(float(e9.iloc[-1]), 2),
@@ -240,7 +240,7 @@ def directional_prob(df, horizon):
                 if pd.notna(atr.iloc[-1]) else None,
             'momentum_pct': round(momentum, 4),
             'trend': trend,
-            'warning': 'Trend weakening' if weakening
+            'warning': 'Trend weakening' if bool(weakening)
                 else 'No reversal warning',
             'method': 'Multi-indicator heuristic score; not a calibrated probability'
         }
